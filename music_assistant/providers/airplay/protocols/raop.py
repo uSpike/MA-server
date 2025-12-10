@@ -197,6 +197,7 @@ class RaopStream(AirPlayProtocol):
             await asyncio.sleep(0)  # Yield to event loop
 
         # ensure we're cleaned up afterwards (this also logs the returncode)
+        await asyncio.sleep(3)
         logger.debug("CLIRaop stderr reader ended")
         if not self._stopped:
             await self.stop()
