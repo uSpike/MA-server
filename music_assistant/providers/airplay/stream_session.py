@@ -308,6 +308,7 @@ class AirPlayStreamSession:
                     self.mass.create_task(self._send_metadata(progress, None))
         # Entire stream consumed: send EOF
         self.prov.logger.debug("Audio source stream exhausted")
+        await asyncio.sleep(5)
         async with self._lock:
             await asyncio.gather(
                 *[
