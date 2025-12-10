@@ -192,6 +192,7 @@ class RaopStream(AirPlayProtocol):
                     logger.warning("Packet loss detected!")
             if "end of stream reached" in line:
                 logger.debug("End of stream reached")
+                await asyncio.sleep(3)
                 break
             logger.log(VERBOSE_LOG_LEVEL, line)
             await asyncio.sleep(0)  # Yield to event loop
